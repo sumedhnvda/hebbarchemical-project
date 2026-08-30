@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hebbar-chem-v26';
+const CACHE_NAME = 'hebbar-chem-v29';
 const ASSETS = [
   './',
   './index.html',

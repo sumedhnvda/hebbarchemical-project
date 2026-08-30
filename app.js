@@ -26,6 +26,19 @@
     toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
   }
 
+  // --- Extra input information ---
+  const infoToggle = $('info-toggle');
+  if (infoToggle) {
+    infoToggle.addEventListener('click', () => {
+      const visible = document.body.classList.toggle('extra-info-visible');
+      infoToggle.classList.toggle('active', visible);
+      infoToggle.setAttribute('aria-pressed', String(visible));
+      const label = visible ? 'Hide extra information' : 'Show extra information';
+      infoToggle.setAttribute('aria-label', label);
+      infoToggle.setAttribute('title', label);
+    });
+  }
+
   // --- Time formatter ---
   function formatTime(d) {
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -358,14 +371,17 @@
   // Calculate
   frBtnCalc.addEventListener('click', () => {
     const qty = parseFloat(frQty.value);
-    const sg  = parseFloat(frSG.value);
+    const weight100ml = parseFloat(frSG.value);
     const totalSec = frGetTotalSeconds();
 
     let err = false;
     if (isNaN(qty) || qty <= 0) { frGroupQty.classList.add('error'); err = true; }
     if (totalSec <= 0)          { frGroupTime.classList.add('error'); err = true; }
-    if (isNaN(sg) || sg <= 0)   { frGroupSG.classList.add('error'); err = true; }
+    if (isNaN(weight100ml) || weight100ml <= 0) { frGroupSG.classList.add('error'); err = true; }
     if (err) { showToast('Please enter valid values', true); return; }
+
+    // Weight of 100 mL in grams ÷ 100 gives specific gravity (kg/L).
+    const sg = weight100ml / 100;
 
     // Step 1: Weight → Volume (Liters)
     const volumeL = qty / sg;
@@ -718,12 +734,13 @@
   });
 
   mv.btnCalc.addEventListener('click', () => {
-    const den = parseFloat(mv.inputs[0].value);
+    const weight100ml = parseFloat(mv.inputs[0].value);
+    const specificGravity = weight100ml / 100;
     const val = parseFloat(mv.inputs[1].value);
     const isMass = $('mv-type-mass').checked;
 
     let err = false;
-    if (isNaN(den) || den <= 0) { mv.groups[0].classList.add('error'); err = true; }
+    if (isNaN(weight100ml) || weight100ml <= 0) { mv.groups[0].classList.add('error'); err = true; }
     if (isNaN(val) || val < 0)  { mv.groups[1].classList.add('error'); err = true; }
     
     if (!isMass && !$('mv-type-vol').checked) {
@@ -735,18 +752,18 @@
 
     let resultText = "";
     if (isMass) {
-      // Volume = Mass / Density
-      const vol = val / den;
+      // Volume = Mass / Specific Gravity
+      const vol = val / specificGravity;
       resultText = `${t('Volume')} = ${vol.toFixed(2)} ${t('L')}`;
     } else {
-      // Mass = Volume * Density
-      const mass = val * den;
+      // Mass = Volume * Specific Gravity
+      const mass = val * specificGravity;
       resultText = `${t('Mass')} = ${mass.toFixed(2)} ${t('kg')}`;
     }
 
     const now = new Date();
     $('mv-result-ts').textContent = formatTime(now);
-    $('mv-bd-den').textContent = den.toFixed(2) + ' ' + t('kg/L');
+    $('mv-bd-den').textContent = specificGravity.toFixed(2) + ' ' + t('kg/L');
     $('mv-bd-val').textContent = val.toFixed(2) + (isMass ? ' ' + t('kg (Mass)') : ' ' + t('L (Volume)'));
     $('mv-res-text').textContent = resultText;
 
