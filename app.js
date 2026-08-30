@@ -921,7 +921,14 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      if (hadController) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          window.location.reload();
+        }, { once: true });
+      }
+
+      navigator.serviceWorker.register('./sw.js?v=31')
         .then(reg => { console.log('SW registered!', reg); reg.update(); })
         .catch(err => console.log('SW registration failed: ', err));
     });

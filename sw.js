@@ -1,10 +1,17 @@
-const CACHE_NAME = 'hebbar-chem-v30';
-const ASSETS = [
+const CACHE_NAME = 'hebbar-chem-v31';
+const APP_SHELL_PATHS = new Set([
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './translations.js',
+  './translations.js'
+].map((asset) => new URL(asset, self.location).pathname));
+const ASSETS = [
+  './',
+  './index.html',
+  './styles.css?v=31',
+  './app.js?v=31',
+  './translations.js?v=31',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -33,32 +40,41 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// ── FETCH: Cache-First with background revalidation ──
-// 1. Serve from cache instantly (works fully offline).
-// 2. In the background, try to fetch a fresh copy and update the cache.
-// 3. If there is nothing in cache AND network fails → return a simple offline fallback.
+// ── FETCH: Network-first app shell with offline fallback ──
+// The latest HTML/CSS/JS is used whenever a connection is available.
+// The precached shell is used automatically when the device is offline.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+      (() => {
+        const requestUrl = new URL(event.request.url);
+        const isAppShell = requestUrl.origin === self.location.origin &&
+          APP_SHELL_PATHS.has(requestUrl.pathname);
 
-        // Background revalidation — update cache silently when online
-        const networkFetch = fetch(event.request)
-          .then((networkResponse) => {
+        if (isAppShell) {
+          return fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                cache.put(event.request, networkResponse.clone());
+              }
+              return networkResponse;
+            })
+            .catch(() => cache.match(event.request, { ignoreSearch: true })
+              .then((cachedResponse) => cachedResponse || Response.error()));
+        }
+
+        return cache.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          return fetch(event.request).then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
               cache.put(event.request, networkResponse.clone());
             }
             return networkResponse;
-          })
-          .catch(() => {
-            // Network unavailable — silently ignored, cache will serve
-          });
-
-        // Return cached response immediately; otherwise wait for network
-        return cachedResponse || networkFetch;
-      })
+          }).catch(() => Response.error());
+        });
+      })()
     )
   );
 });

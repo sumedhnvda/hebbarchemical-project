@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hebbar Chemicals">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 
@@ -162,7 +162,6 @@
           <label class="input-label" for="sc-input-tray">
             <span class="input-step">1</span>
             <span class="label-text">Tray Weight</span>
-            <span class="label-hint">Weight of the empty tray (grams)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="sc-input-tray" class="calc-input" inputmode="decimal" placeholder="e.g. 25.00" step="0.01" min="0" autocomplete="off">
@@ -173,7 +172,6 @@
           <label class="input-label" for="sc-input-sample">
             <span class="input-step">2</span>
             <span class="label-text">Sample Net Weight</span>
-            <span class="label-hint">Weight of sample taken (grams)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="sc-input-sample" class="calc-input" inputmode="decimal" placeholder="e.g. 10.00" step="0.01" min="0" autocomplete="off">
@@ -184,7 +182,6 @@
           <label class="input-label" for="sc-input-gross">
             <span class="input-step">3</span>
             <span class="label-text">Gross Wt. After Heating</span>
-            <span class="label-hint">Tray + sample weight after heating (grams)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="sc-input-gross" class="calc-input" inputmode="decimal" placeholder="e.g. 29.50" step="0.01" min="0" autocomplete="off">
@@ -270,7 +267,6 @@
           <label class="input-label" for="dil-input-psp">
             <span class="input-step">1</span>
             <span class="label-text">Present Solid %</span>
-            <span class="label-hint">Current solid percentage of the batch</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="dil-input-psp" class="calc-input" inputmode="decimal" placeholder="e.g. 45" step="0.01" min="0" max="100" autocomplete="off">
@@ -281,7 +277,6 @@
           <label class="input-label" for="dil-input-ptw">
             <span class="input-step">2</span>
             <span class="label-text">Present Batch Weight</span>
-            <span class="label-hint">Current total weight of the batch</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="dil-input-ptw" class="calc-input" inputmode="decimal" placeholder="e.g. 500" step="0.01" min="0" autocomplete="off">
@@ -292,7 +287,6 @@
           <label class="input-label" for="dil-input-esp">
             <span class="input-step">3</span>
             <span class="label-text">Expected Solid %</span>
-            <span class="label-hint">Desired solid percentage after adding water</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="dil-input-esp" class="calc-input" inputmode="decimal" placeholder="e.g. 30" step="0.01" min="0" max="100" autocomplete="off">
@@ -388,7 +382,6 @@
           <label class="input-label" for="fr-input-qty">
             <span class="input-step">1</span>
             <span class="label-text">Total Quantity</span>
-            <span class="label-hint">Total weight of material (kg)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="fr-input-qty" class="calc-input" inputmode="decimal" placeholder="e.g. 100" step="0.01" min="0" autocomplete="off">
@@ -401,7 +394,6 @@
           <label class="input-label" for="fr-input-hh">
             <span class="input-step">2</span>
             <span class="label-text">Total Time Taken</span>
-            <span class="label-hint">Hours, Minutes, Seconds</span>
           </label>
           <div class="time-input-row">
             <div class="time-field">
@@ -426,7 +418,6 @@
           <label class="input-label" for="fr-input-sg">
             <span class="input-step">3</span>
             <span class="label-text">Weight of 100 mL Liquid</span>
-            <span class="label-hint">Weight of 100 mL of liquid (grams)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="fr-input-sg" class="calc-input" inputmode="decimal" placeholder="e.g. 105" step="0.01" min="0" autocomplete="off">
@@ -552,7 +543,6 @@
           <label class="input-label" for="bl-input-c1">
             <span class="input-step">1</span>
             <span class="label-text">Chemical 1 %</span>
-            <span class="label-hint">Percentage of the first chemical</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" max="100" autocomplete="off">
@@ -565,7 +555,6 @@
           <label class="input-label" for="bl-input-c2">
             <span class="input-step">2</span>
             <span class="label-text">Chemical 2 %</span>
-            <span class="label-hint">Percentage of the second chemical</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" max="100" autocomplete="off">
@@ -578,7 +567,6 @@
           <label class="input-label" for="bl-input-mix">
             <span class="input-step">3</span>
             <span class="label-text">Desired Mixture %</span>
-            <span class="label-hint">Target percentage for the mixture</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" max="100" autocomplete="off">
@@ -663,7 +651,6 @@
           <label class="input-label" for="pk-input-c1">
             <span class="input-step">1</span>
             <span class="label-text">Chemical 1 %</span>
-            <span class="label-hint">Percentage of the first chemical</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" max="100" autocomplete="off">
@@ -675,7 +662,6 @@
           <label class="input-label" for="pk-input-c2">
             <span class="input-step">2</span>
             <span class="label-text">Chemical 2 %</span>
-            <span class="label-hint">Percentage of the second chemical</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" max="100" autocomplete="off">
@@ -687,7 +673,6 @@
           <label class="input-label" for="pk-input-mix">
             <span class="input-step">3</span>
             <span class="label-text">Desired Mixture %</span>
-            <span class="label-hint">Target percentage for the mixture</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" max="100" autocomplete="off">
@@ -699,7 +684,6 @@
           <label class="input-label" for="pk-input-qty">
             <span class="input-step">4</span>
             <span class="label-text">Packing Quantity</span>
-            <span class="label-hint">Total batch size needed</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-qty" class="calc-input" inputmode="decimal" placeholder="e.g. 100" step="0.01" min="0" autocomplete="off">
@@ -774,7 +758,6 @@
           <label class="input-label" for="ft-input-st">
             <span class="input-step">1</span>
             <span class="label-text">Sample Time</span>
-            <span class="label-hint">Time taken to fill the sample (minutes)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="ft-input-st" class="calc-input" inputmode="decimal" placeholder="e.g. 0.5" step="0.01" min="0" autocomplete="off">
@@ -786,7 +769,6 @@
           <label class="input-label" for="ft-input-sq">
             <span class="input-step">2</span>
             <span class="label-text">Sample Quantity</span>
-            <span class="label-hint">Weight filled during sample time</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="ft-input-sq" class="calc-input" inputmode="decimal" placeholder="e.g. 5" step="0.01" min="0" autocomplete="off">
@@ -798,7 +780,6 @@
           <label class="input-label" for="ft-input-wt">
             <span class="input-step">3</span>
             <span class="label-text">Total Weight to Fill</span>
-            <span class="label-hint">Total quantity that needs to be filled</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="ft-input-wt" class="calc-input" inputmode="decimal" placeholder="e.g. 1000" step="0.01" min="0" autocomplete="off">
@@ -890,7 +871,6 @@
           <label class="input-label" for="kq-input-c1">
             <span class="input-step">1</span>
             <span class="label-text">Chemical 1</span>
-            <span class="label-hint">Present concentration (%)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" autocomplete="off">
@@ -902,7 +882,6 @@
           <label class="input-label" for="kq-input-c2">
             <span class="input-step">2</span>
             <span class="label-text">Chemical 2</span>
-            <span class="label-hint">Present concentration (%)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" autocomplete="off">
@@ -914,7 +893,6 @@
           <label class="input-label" for="kq-input-mix">
             <span class="input-step">3</span>
             <span class="label-text">Desired Mixture</span>
-            <span class="label-hint">Target concentration (%)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" autocomplete="off">
@@ -926,7 +904,6 @@
           <label class="input-label" for="kq-input-qty">
             <span class="input-step">4</span>
             <span class="label-text">Known Blending Quantity</span>
-            <span class="label-hint">Amount you already have (kg)</span>
           </label>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="input-wrapper">
@@ -1013,7 +990,6 @@
           <label class="input-label" for="mv-input-den">
             <span class="input-step">1</span>
             <span class="label-text">Weight of 100 mL Liquid</span>
-            <span class="label-hint">Weight of 100 mL of liquid (grams)</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="mv-input-den" class="calc-input" inputmode="decimal" placeholder="e.g. 105" step="0.01" min="0" autocomplete="off">
@@ -1025,7 +1001,6 @@
           <label class="input-label" for="mv-input-val">
             <span class="input-step">2</span>
             <span class="label-text">Known Value</span>
-            <span class="label-hint">Amount you already have (kg or L)</span>
           </label>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="segmented-control">
@@ -1089,7 +1064,6 @@
           <label class="input-label" for="rs-input-count">
             <span class="input-step">1</span>
             <span class="label-text">Number of Ingredients</span>
-            <span class="label-hint">How many ingredients in the recipe?</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="rs-input-count" class="calc-input" inputmode="numeric" placeholder="e.g. 5" min="2" max="30" step="1" autocomplete="off">
@@ -1158,7 +1132,7 @@
     <span class="toast-text" id="toast-text">Done!</span>
   </div>
 
-  <script src="translations.js?v=4"></script>
-  <script src="app.js?v=5"></script>
+  <script src="translations.js?v=31"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>
