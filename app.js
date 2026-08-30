@@ -26,19 +26,6 @@
     toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
   }
 
-  // --- Extra input information ---
-  const infoToggle = $('info-toggle');
-  if (infoToggle) {
-    infoToggle.addEventListener('click', () => {
-      const visible = document.body.classList.toggle('extra-info-visible');
-      infoToggle.classList.toggle('active', visible);
-      infoToggle.setAttribute('aria-pressed', String(visible));
-      const label = visible ? 'Hide extra information' : 'Show extra information';
-      infoToggle.setAttribute('aria-label', label);
-      infoToggle.setAttribute('title', label);
-    });
-  }
-
   // --- Time formatter ---
   function formatTime(d) {
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
