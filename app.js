@@ -197,11 +197,11 @@
     if (isNaN(tray) || tray < 0)      { sc.groups[0].classList.add('error'); err = true; }
     if (isNaN(sample) || sample <= 0)  { sc.groups[1].classList.add('error'); err = true; }
     if (isNaN(gross) || gross < 0)     { sc.groups[2].classList.add('error'); err = true; }
-    if (err) { showToast('Please enter valid values', true); return; }
+    if (err) { showToast(t('Please enter valid values'), true); return; }
 
     if (gross < tray) {
       sc.groups[2].classList.add('error');
-      showToast('Gross weight must be ≥ Tray weight', true);
+      showToast(t('Gross weight must be ≥ Tray weight'), true);
       return;
     }
 
@@ -211,10 +211,10 @@
 
     $('sc-result-val').textContent  = solidContent.toFixed(2);
     $('sc-result-ts').textContent   = formatTime(now);
-    $('sc-bd-tray').textContent     = tray.toFixed(4) + ' grams';
-    $('sc-bd-sample').textContent   = sample.toFixed(4) + ' grams';
-    $('sc-bd-gross').textContent    = gross.toFixed(4) + ' grams';
-    $('sc-bd-residue').textContent  = residue.toFixed(4) + ' grams';
+    $('sc-bd-tray').textContent     = tray.toFixed(4) + ' ' + t('grams');
+    $('sc-bd-sample').textContent   = sample.toFixed(4) + ' ' + t('grams');
+    $('sc-bd-gross').textContent    = gross.toFixed(4) + ' ' + t('grams');
+    $('sc-bd-residue').textContent  = residue.toFixed(4) + ' ' + t('grams');
 
     const card = $('sc-result');
     card.classList.remove('hidden');
@@ -247,11 +247,11 @@
     if (isNaN(psp) || psp <= 0 || psp > 100) { dil.groups[0].classList.add('error'); err = true; }
     if (isNaN(ptw) || ptw <= 0)               { dil.groups[1].classList.add('error'); err = true; }
     if (isNaN(esp) || esp <= 0 || esp > 100)  { dil.groups[2].classList.add('error'); err = true; }
-    if (err) { showToast('Please enter valid values', true); return; }
+    if (err) { showToast(t('Please enter valid values'), true); return; }
 
     if (esp >= psp) {
       dil.groups[2].classList.add('error');
-      showToast('Expected % must be less than Present %', true);
+      showToast(t('Expected % must be less than Present %'), true);
       return;
     }
 
@@ -266,10 +266,10 @@
     $('dil-result-val').textContent = water.toFixed(2);
     $('dil-result-ts').textContent  = formatTime(now);
     $('dil-bd-psp').textContent     = psp.toFixed(2) + ' %';
-    $('dil-bd-ptw').textContent     = ptw.toFixed(2) + ' kg';
+    $('dil-bd-ptw').textContent     = ptw.toFixed(2) + ' ' + t('kg');
     $('dil-bd-esp').textContent     = esp.toFixed(2) + ' %';
-    $('dil-bd-ntw').textContent     = ntw.toFixed(2) + ' kg';
-    $('dil-bd-water').textContent   = water.toFixed(2) + ' kg';
+    $('dil-bd-ntw').textContent     = ntw.toFixed(2) + ' ' + t('kg');
+    $('dil-bd-water').textContent   = water.toFixed(2) + ' ' + t('kg');
 
 
     const card = $('dil-result');
@@ -365,7 +365,7 @@
     if (isNaN(qty) || qty <= 0) { frGroupQty.classList.add('error'); err = true; }
     if (totalSec <= 0)          { frGroupTime.classList.add('error'); err = true; }
     if (isNaN(weight100ml) || weight100ml <= 0) { frGroupSG.classList.add('error'); err = true; }
-    if (err) { showToast('Please enter valid values', true); return; }
+    if (err) { showToast(t('Please enter valid values'), true); return; }
 
     // Weight of 100 mL in grams ÷ 100 gives specific gravity (kg/L).
     const sg = weight100ml / 100;
@@ -382,15 +382,15 @@
     const flowRateSecML = volumeML / totalSec;
     
     const intervals = [10, 15, 20, 25, 30];
-    intervals.forEach((t) => {
-      $('fr-iv-' + t).textContent = (flowRateSecML * t).toFixed(2) + ' ml';
+    intervals.forEach((sec) => {
+      $('fr-iv-' + sec).textContent = (flowRateSecML * sec).toFixed(2) + ' ' + t('ml');
     });
 
     const now = new Date();
     const hh = parseInt(frHH.value) || 0;
     const mm = parseInt(frMM.value) || 0;
     const ss = parseInt(frSS.value) || 0;
-    const timeStr = `${hh}h ${mm}m ${ss}s (${totalSec} sec)`;
+    const timeStr = `${hh} ${t('hrs')} ${mm} ${t('min')} ${ss} ${t('sec')} (${totalSec} ${t('sec')})`;
 
     $('fr-result-ts').textContent  = formatTime(now);
     $('fr-bd-qty').textContent     = qty.toFixed(2) + ' ' + t('kg');
@@ -438,18 +438,18 @@
     if (isNaN(c1) || c1 < 0 || c1 > 100) { bl.groups[0].classList.add('error'); err = true; }
     if (isNaN(c2) || c2 < 0 || c2 > 100) { bl.groups[1].classList.add('error'); err = true; }
     if (isNaN(mix) || mix < 0 || mix > 100) { bl.groups[2].classList.add('error'); err = true; }
-    if (err) { showToast('Please enter valid percentages', true); return; }
+    if (err) { showToast(t('Please enter valid percentages'), true); return; }
 
     if ((mix > c1 && mix > c2) || (mix < c1 && mix < c2)) {
       bl.groups[2].classList.add('error');
-      showToast('Desired mixture must be between Chemical 1 and 2', true);
+      showToast(t('Desired mixture must be between Chemical 1 and 2'), true);
       return;
     }
 
     if (c1 === c2) {
        bl.groups[0].classList.add('error');
        bl.groups[1].classList.add('error');
-       showToast('Chemical percentages must be different', true);
+       showToast(t('Chemical percentages must be different'), true);
        return;
     }
 
@@ -457,8 +457,8 @@
     const r2 = Math.abs(c2 - mix);
 
     // If mixture exactly matches one chemical
-    let p1Text = "0 kg";
-    let p2Text = "0 kg";
+    let p1Text = "0 " + t('kg');
+    let p2Text = "0 " + t('kg');
 
     if (r1 === 0) {
       p1Text = t('Only Chemical 1 needed');
@@ -534,8 +534,8 @@
     const now = new Date();
     $('pk-result-ts').textContent = formatTime(now);
     $('pk-bd-qty').textContent   = qty.toFixed(2) + ' ' + t('kg');
-    $('pk-res-p1').textContent   = `${t('For a')} ${qty} ${t('kg packing, add')} ${p1.toFixed(2)} ${t('kg of Chemical 1')}`;
-    $('pk-res-p2').textContent   = `${t('For a')} ${qty} ${t('kg packing, add')} ${p2.toFixed(2)} ${t('kg of Chemical 2')}`;
+    $('pk-res-p1').textContent   = `${t('For a')} ${qty} ${t('kg packing, add')} ${p1.toFixed(2)} ${t('kg of Chemical 1')}`.trim();
+    $('pk-res-p2').textContent   = `${t('For a')} ${qty} ${t('kg packing, add')} ${p2.toFixed(2)} ${t('kg of Chemical 2')}`.trim();
 
     const card = $('pk-result');
     card.classList.remove('hidden');
@@ -559,15 +559,17 @@
   );
 
   function secsToHM(totalSec) {
-    const h = Math.floor(totalSec / 3600);
-    const m = Math.round((totalSec % 3600) / 60);
+    const totalMin = Math.round(totalSec / 60);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
     const pad = (n) => String(n).padStart(2, '0');
     return `${pad(h)}:${pad(m)}`;
   }
 
   function secsToFriendly(s) {
-    const h = Math.floor(s / 3600);
-    const m = Math.round((s % 3600) / 60);
+    const totalMin = Math.round(s / 60);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
     if (h === 0 && m === 0) return t('Less than a minute to complete filling.');
     const parts = [];
     if (h) parts.push(`${h} ${t(h !== 1 ? 'hours' : 'hour')}`);
@@ -584,7 +586,7 @@
     if (isNaN(st) || st <= 0) { ft.groups[0].classList.add('error'); err = true; }
     if (isNaN(sq) || sq <= 0) { ft.groups[1].classList.add('error'); err = true; }
     if (isNaN(wt) || wt <= 0) { ft.groups[2].classList.add('error'); err = true; }
-    if (err) { showToast('Please enter valid values', true); return; }
+    if (err) { showToast(t('Please enter valid values'), true); return; }
 
     const totalSec = (wt * st * 60) / sq;   // st in minutes → ×60 for seconds
     const totalMin = totalSec / 60;
@@ -593,10 +595,10 @@
     $('ft-result-ts').textContent       = formatTime(now);
     $('ft-result-hms').textContent      = secsToHM(totalSec);
     $('ft-result-friendly').textContent = secsToFriendly(totalSec);
-    $('ft-bd-st').textContent           = st.toFixed(2) + ' min';
-    $('ft-bd-sq').textContent           = sq.toFixed(2) + ' kg';
-    $('ft-bd-wt').textContent           = wt.toFixed(2) + ' kg';
-    $('ft-bd-sec').textContent          = totalMin.toFixed(1) + ' minutes';
+    $('ft-bd-st').textContent           = st.toFixed(2) + ' ' + t('min');
+    $('ft-bd-sq').textContent           = sq.toFixed(2) + ' ' + t('kg');
+    $('ft-bd-wt').textContent           = wt.toFixed(2) + ' ' + t('kg');
+    $('ft-bd-sec').textContent          = totalMin.toFixed(1) + ' ' + t('minutes');
 
     const card = $('ft-result');
     card.classList.remove('hidden');
@@ -712,11 +714,11 @@
   };
   mv.inputs.forEach(input => input.addEventListener('input', mvCheckInputs));
   $('mv-type-mass').addEventListener('change', () => {
-    $('mv-unit-val').textContent = 'kg';
+    $('mv-unit-val').textContent = t('kg');
     mvCheckInputs();
   });
   $('mv-type-vol').addEventListener('change', () => {
-    $('mv-unit-val').textContent = 'L';
+    $('mv-unit-val').textContent = t('L');
     mvCheckInputs();
   });
 
@@ -834,7 +836,7 @@
         if (!isNaN(s) && !isNaN(a) && a > s) {
           avlInp.value = '';
           rsMarkInvalid(i, false);
-          showToast('Available cannot exceed Standard (' + s + ')', true);
+          showToast(t('Available cannot exceed Standard') + ' (' + s + ')', true);
           rsCheckAllFilled();
         }
       });
@@ -919,6 +921,31 @@
     rsIngredientCount = 0;
   });
 
+  // =====================
+  // LANGUAGE CHANGE: refresh dynamic text
+  // =====================
+  document.addEventListener('hc:langchange', () => {
+    // Unit label for Mass/Volume input
+    if ($('mv-type-mass').checked) $('mv-unit-val').textContent = t('kg');
+    else if ($('mv-type-vol').checked) $('mv-unit-val').textContent = t('L');
+
+    // Placeholders of generated recipe rows
+    rsRows.querySelectorAll('input[id^="rs-std-"]').forEach((el) => { el.placeholder = t('Std'); });
+    rsRows.querySelectorAll('input[id^="rs-avl-"]').forEach((el) => { el.placeholder = t('Avl'); });
+
+    // Re-run only calculations whose result is currently shown, so their
+    // generated text appears in the new language.
+    const resultToBtn = {
+      'sc-result': 'sc-btn-calc', 'dil-result': 'dil-btn-calc', 'fr-result': 'fr-btn-calc',
+      'bl-result': 'bl-btn-calc', 'pk-result': 'pk-btn-calc', 'ft-result': 'ft-btn-calc',
+      'kq-result': 'kq-btn-calc', 'mv-result': 'mv-btn-calc', 'rs-result': 'rs-btn-calc',
+    };
+    Object.entries(resultToBtn).forEach(([resId, btnId]) => {
+      const btn = $(btnId);
+      if (!$(resId).classList.contains('hidden') && !btn.disabled) btn.click();
+    });
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       const hadController = Boolean(navigator.serviceWorker.controller);
@@ -928,7 +955,7 @@
         }, { once: true });
       }
 
-      navigator.serviceWorker.register('./sw.js?v=31')
+      navigator.serviceWorker.register('./sw.js?v=32')
         .then(reg => { console.log('SW registered!', reg); reg.update(); })
         .catch(err => console.log('SW registration failed: ', err));
     });

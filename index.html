@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hebbar Chemicals">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 
@@ -509,8 +509,6 @@
       </div>
     </main>
 
-    </main>
-
     <!-- ============================== -->
     <!-- FORMULA 4: CHEMICAL BLENDING   -->
     <!-- ============================== -->
@@ -870,7 +868,7 @@
         <div class="input-group" id="kq-group-c1">
           <label class="input-label" for="kq-input-c1">
             <span class="input-step">1</span>
-            <span class="label-text">Chemical 1</span>
+            <span class="label-text" data-i18n="kq:Chemical 1">Chemical 1</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" autocomplete="off">
@@ -881,7 +879,7 @@
         <div class="input-group" id="kq-group-c2">
           <label class="input-label" for="kq-input-c2">
             <span class="input-step">2</span>
-            <span class="label-text">Chemical 2</span>
+            <span class="label-text" data-i18n="kq:Chemical 2">Chemical 2</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" autocomplete="off">
@@ -1107,7 +1105,7 @@
           <span class="result-timestamp" id="rs-result-ts"></span>
         </div>
         <div class="rs-result-info" id="rs-result-info"></div>
-        <div class="rs-table-header" style="margin-top: 12px;">
+        <div class="rs-table-header rs-result-header" style="margin-top: 12px;">
           <span class="rs-col-num">#</span>
           <span class="rs-col-std">Original (kg)</span>
           <span class="rs-col-avl">Revised (kg)</span>
@@ -1125,14 +1123,14 @@
 
     </main>
 
-
+  </div>
 
   <!-- Toast -->
   <div class="toast hidden" id="toast">
     <span class="toast-text" id="toast-text">Done!</span>
   </div>
 
-  <script src="translations.js?v=31"></script>
-  <script src="app.js?v=31"></script>
+  <script src="translations.js?v=32"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>

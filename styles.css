@@ -489,6 +489,9 @@ input[type="number"] { -moz-appearance: textfield; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Result table has 3 columns (#, Original, Revised) – must match .rs-result-row */
+.rs-table-header.rs-result-header { grid-template-columns: 36px 1fr 1fr; align-items: center; }
+.rs-table-header > span { min-width: 0; overflow-wrap: anywhere; }
 .rs-col-num { text-align: center; }
 .rs-col-std { text-align: center; }
 .rs-col-chk { text-align: center; }

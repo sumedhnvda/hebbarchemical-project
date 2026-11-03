@@ -17,7 +17,7 @@ const translations = {
     "Weight of the empty tray (grams)": "खाली ट्रे का वजन (ग्राम)",
     "Weight of sample taken (grams)": "लिए गए नमूने का वजन (ग्राम)",
     "Tray + sample weight after heating (grams)": "गर्म करने के बाद ट्रे + नमूने का वजन (ग्राम)",
-    "Calculate Solid Content": "ठोस सामग्री की गणना करें",
+    "Calculate Solid Content": "सॉलिड % की गणना करे",
     "Result": "परिणाम",
     "New Test": "नया परीक्षण",
     "grams": "ग्राम",
@@ -30,12 +30,12 @@ const translations = {
     "LPM": "LPM",
     "LPH": "LPH",
     "Present Solid %": "वर्तमान सॉलिड %",
-    "Present Batch Weight": "वर्तमान बॅच का वजन",
+    "Present Batch Weight": "बैच का टोटल वजन",
     "Expected Solid %": "आवश्यक सॉलिड %",
     "Current solid percentage of the batch": "बैच का वर्तमान ठोस प्रतिशत",
     "Current total weight of the batch": "बैच का वर्तमान कुल वजन",
     "Desired solid percentage after adding water": "पानी मिलाने के बाद वांछित ठोस प्रतिशत",
-    "Calculate Dilutant Needed": "आवश्यक पदार्थ की गणना करें",
+    "Calculate Dilutant Needed": "पतला करने वाला पदार्थ की गणना करे",
     "Add": "मिलाएं",
     "of dilutant to the batch": "पतला करने वाला पदार्थ बैच में",
     "New Total Weight": "नया कुल वजन",
@@ -44,12 +44,12 @@ const translations = {
     "Total Time Taken": "लिया गया कुल समय",
     "Specific Gravity": "घनत्व",
     "Weight of 100 mL (grams) ÷ 100": "100 मिलीलीटर का वजन (ग्राम) ÷ 100",
-    "Weight of 100 mL Liquid": "100 मिलीलीटर तरल का वजन",
+    "Weight of 100 mL Liquid": "100 मिलीलीटर सैंपल का वजन",
     "Weight of 100 mL of liquid (grams)": "100 मिलीलीटर तरल का वजन (ग्राम)",
     "Total weight of material (kg)": "सामग्री का कुल वजन (किलोग्राम)",
     "Hours, Minutes, Seconds": "घंटे, मिनट, सेकंड",
     "Density relative to water (e.g. 1.05)": "पानी के सापेक्ष घनत्व",
-    "Calculate Flow Rate": "प्रवाह दर की गणना करें",
+    "Calculate Flow Rate": "फ्लो रेट की गणना करे",
     "Material flow at standard intervals": "मानक अंतराल पर सामग्री प्रवाह",
     "Total Volume": "कुल आयतन",
     "Flow Rate (per minute)": "फ्लो रेट (प्रति मिनट)",
@@ -58,9 +58,9 @@ const translations = {
     "Chem 1 %": "मटीरियल 1 %",
     "Chem 2 %": "मटीरियल 2 %",
     "Mix %": "मिश्रण %",
-    "Chemical 1 %": "मटीरियल 1 %",
-    "Chemical 2 %": "मटीरियल 2 %",
-    "Desired Mixture %": "आवश्यक मिश्रण %",
+    "Chemical 1 %": "मटीरियल 1 सॉलिड %",
+    "Chemical 2 %": "मटीरियल 2 सॉलिड %",
+    "Desired Mixture %": "आवश्यक मिश्रण सॉलिड %",
     "Percentage of the first chemical": "पहले मटीरियल का प्रतिशत",
     "Percentage of the second chemical": "दूसरे मटीरियल का प्रतिशत",
     "Target percentage for the mixture": "मिश्रण के लिए लक्षित प्रतिशत",
@@ -74,10 +74,10 @@ const translations = {
     "Calculate Packing Qty": "पैकिंग मात्रा की गणना करें",
     "Chemical 1 — Add:": "मटीरियल 1 — मिलाएं:",
     "Chemical 2 — Add:": "मटीरियल 2 — मिलाएं:",
-    "Sample Time": "नमूना समय",
-    "Sample Quantity": "नमूना मात्रा",
-    "Total Weight": "टोटल वेट",
-    "Total Weight to Fill": "टोटल वेट",
+    "Sample Time": "सैंपल भरने का समय",
+    "Sample Quantity": "सैंपल का वजन",
+    "Total Weight": "टोटल टैंकर लोड मटेरियल का वजन",
+    "Total Weight to Fill": "टोटल टैंकर लोड मटेरियल का वजन",
     "Time taken to fill the sample (minutes)": "नमूना भरने में लगने वाला समय (मिनट)",
     "Weight filled during sample time": "नमूना समय के दौरान भरा गया वजन",
     "Total quantity that needs to be filled": "भरी जाने वाली कुल मात्रा",
@@ -116,14 +116,14 @@ const translations = {
     "Chemical 1": "मटीरियल 1",
     "Present concentration (%)": "वर्तमान सांद्रता (%)",
     "Chemical 2": "मटीरियल 2",
-    "Desired Mixture": "आवश्यक मिश्रण",
+    "Desired Mixture": "आवश्यक मिश्रण सॉलिड %",
     "Target concentration (%)": "लक्षित सांद्रता (%)",
     "Known Blending Quantity": "वर्तमान मिश्रण प्रमाण",
     "Amount you already have (kg)": "आपके पास पहले से मौजूद मात्रा (किलोग्राम)",
     "Calculate Quantity": "मात्रा की गणना करें",
     "Chemical 1 Present %": "मटीरियल 1 वर्तमान %",
     "Chemical 2 Present %": "मटीरियल 2 वर्तमान %",
-    "Mass<->Volume": "द्रव्यमान<->आयतन",
+    "Mass<->Volume": "वजन<->वॉल्यूम",
     "Density": "घनत्व",
     "Mass": "द्रव्यमान",
     "Volume": "आयतन",
@@ -134,17 +134,17 @@ const translations = {
     "Volume (L)": "आयतन (लीटर)",
     "Calculate Conversion": "रूपांतरण की गणना करें",
     "kg/L": "किलोग्राम/लीटर",
-    "Recipe Scale": "नुस्खा पैमाना",
-    "Number of Ingredients": "सामग्री की संख्या",
+    "Recipe Scale": "मटेरियल स्केल डाउन",
+    "Number of Ingredients": "केमिकल की संख्या",
     "How many ingredients in the recipe?": "नुस्खे में कितनी सामग्री है?",
     "items": "सामग्री",
     "Generate Rows": "पंक्तियाँ बनाएँ",
     "Standard (kg)": "आवश्यक (किलोग्राम)",
     "Available (kg)": "उपलब्ध (किलोग्राम)",
-    "Scale Recipe": "नुस्खा स्केल करें",
-    "Scaled Recipe": "स्केल किया गया नुस्खा",
-    "Original (kg)": "मूल (किलोग्राम)",
-    "Revised (kg)": "संशोधित (किलोग्राम)",
+    "Scale Recipe": "मटेरियल स्केल करे",
+    "Scaled Recipe": "स्केल किया गया मटेरियल",
+    "Original (kg)": "स्टैण्डर्ड (किलोग्राम)",
+    "Revised (kg)": "नया वैल्यू (किलोग्राम)",
     "Please select Chemical 1 or Chemical 2": "कृपया मटीरियल 1 या मटीरियल 2 चुनें",
     "Chem 1": "मटीरियल 1",
     "Chem 2": "मटीरियल 2",
@@ -161,13 +161,21 @@ const translations = {
     "Avl": "उपलब्ध",
     "Available cannot exceed Standard": "उपलब्ध मात्रा मानक से अधिक नहीं हो सकती",
     "For a": "",
-    "kg packing, add": "किलोग्राम पेकिंग के लिए"
+    "kg packing, add": "किलोग्राम पेकिंग के लिए",
+    "kq:Chemical 1": "मटीरियल 1 सॉलिड %",
+    "kq:Chemical 2": "मटीरियल 2 सॉलिड %",
+    "Total Time": "कुल समय",
+    "Please enter valid percentages": "कृपया मान्य प्रतिशत दर्ज करें",
+    "Gross weight must be ≥ Tray weight": "कुल वजन ट्रे के वजन से कम नहीं हो सकता",
+    "Expected % must be less than Present %": "आवश्यक % वर्तमान % से कम होना चाहिए",
+    "ml": "मि.ली.",
+    "(optional)": "(वैकल्पिक)"
   },
   "mr": {
     "Hebbar Chemicals": "हेब्बार केमिकल्स",
     "Quality Testing": "गुणवत्ता चाचणी",
     "Solid Content": "सॉलिड कंटेंट",
-    "Dilutant Needed": "सॉलिड एडजस्ट",
+    "Dilutant Needed": "सॉलिड अड्जस्ट",
     "Flow Rate": "फ्लो रेट",
     "Blending": "मिश्रण",
     "Mixed Packing": "मिश्रित पॅकिंग",
@@ -180,7 +188,7 @@ const translations = {
     "Weight of the empty tray (grams)": "रिकाम्या ट्रेचे वजन (ग्रॅम)",
     "Weight of sample taken (grams)": "घेतलेल्या नमुन्याचे वजन (ग्रॅम)",
     "Tray + sample weight after heating (grams)": "गरम केल्यानंतर ट्रे + नमुन्याचे वजन (ग्रॅम)",
-    "Calculate Solid Content": "घन सामग्रीची गणना करा",
+    "Calculate Solid Content": "सॉलिड कन्टेन्ट मोजा",
     "Result": "निकाल",
     "New Test": "नवीन चाचणी",
     "grams": "ग्रॅम",
@@ -198,21 +206,21 @@ const translations = {
     "Current solid percentage of the batch": "बॅचची सध्याची घन टक्केवारी",
     "Current total weight of the batch": "बॅचचे सध्याचे एकूण वजन",
     "Desired solid percentage after adding water": "पाणी घातल्यानंतर इच्छित घन टक्केवारी",
-    "Calculate Dilutant Needed": "आवश्यक पदार्थाची गणना करा",
+    "Calculate Dilutant Needed": "पातळ करणाऱ्या पदार्थाची गणना करा",
     "Add": "मिळवा",
     "of dilutant to the batch": "पाणी प्रमाण",
     "New Total Weight": "नवीन एकूण वजन",
     "Dilutant to Add": "पातळ करणाऱ्या लिक्विडचे वजन",
     "Total Quantity": "टोटल वेट",
-    "Total Time Taken": "लागलेला एकूण वेळ",
+    "Total Time Taken": "लागणारा एकूण वेळ",
     "Specific Gravity": "घनता",
     "Weight of 100 mL (grams) ÷ 100": "100 मिलीलीटर द्रवाचे वजन (ग्रॅम) ÷ 100",
-    "Weight of 100 mL Liquid": "100 मिलीलीटर द्रवाचे वजन",
+    "Weight of 100 mL Liquid": "100 मिलिलिटर सॅम्पलचे वजन",
     "Weight of 100 mL of liquid (grams)": "100 मिलीलीटर द्रवाचे वजन (ग्रॅम)",
     "Total weight of material (kg)": "सामग्रीचे एकूण वजन (किलो ग्राम)",
     "Hours, Minutes, Seconds": "तास, मिनिटे, सेकंद",
     "Density relative to water (e.g. 1.05)": "पाण्याच्या तुलनेत घनता",
-    "Calculate Flow Rate": "प्रवाह दराची गणना करा",
+    "Calculate Flow Rate": "फ्लो रेट ची गणना करा",
     "Material flow at standard intervals": "प्रमाणित अंतराने सामग्रीचा प्रवाह",
     "Total Volume": "एकूण आकारमान",
     "Flow Rate (per minute)": "प्रवाह दर (प्रति मिनिट)",
@@ -221,8 +229,8 @@ const translations = {
     "Chem 1 %": "मटीरियल 1 %",
     "Chem 2 %": "मटीरियल 2 %",
     "Mix %": "मिश्रण %",
-    "Chemical 1 %": "मटीरियल 1 %",
-    "Chemical 2 %": "मटीरियल 2 %",
+    "Chemical 1 %": "मटीरियल 1 चा सॉलिड %",
+    "Chemical 2 %": "मटीरियल 2 चा सॉलिड %",
     "Desired Mixture %": "आवश्यक सॉलिड %",
     "Percentage of the first chemical": "पहिल्या मटीरियलाची टक्केवारी",
     "Percentage of the second chemical": "दुसऱ्या मटीरियलाची टक्केवारी",
@@ -237,8 +245,8 @@ const translations = {
     "Calculate Packing Qty": "पॅकिंग प्रमाणाची गणना करा",
     "Chemical 1 — Add:": "मटीरियल 1 — मिळवा:",
     "Chemical 2 — Add:": "मटीरियल 2 — मिळवा:",
-    "Sample Time": "नमुना वेळ",
-    "Sample Quantity": "नमुना प्रमाण",
+    "Sample Time": "नमुना काढण्याची वेळ",
+    "Sample Quantity": "नमुना वजन",
     "Total Weight": "टोटल वेट",
     "Total Weight to Fill": "टोटल वेट",
     "Time taken to fill the sample (minutes)": "नमुना भरण्यासाठी लागणारा वेळ (मिनिटे)",
@@ -273,25 +281,25 @@ const translations = {
     "e.g. 40": "उदा. 40", "e.g. 0.5": "उदा. 0.5", "e.g. 5": "उदा. 5",
     "Batch Weight": "बॅचचे वजन",
     "Total Time (seconds)": "एकूण वेळ (सेकंद)",
-    "Known Blending Qty": "माहीत असलेले प्रमाण",
+    "Known Blending Qty": "वजन माहित असलेली मटीरियलची ब्लेंडींग",
     "C1 %": "C1 %",
     "C2 %": "C2 %",
     "Chemical 1": "मटीरियल 1",
     "Present concentration (%)": "सध्याची तीव्रता (%)",
     "Chemical 2": "मटीरियल 2",
-    "Desired Mixture": "आवश्यक सॉलिड",
+    "Desired Mixture": "आवश्यक सॉलिड %",
     "Target concentration (%)": "लक्षित तीव्रता (%)",
-    "Known Blending Quantity": "माहीत असलेले प्रमाण",
+    "Known Blending Quantity": "माहित असलेल्या मटीरियल चे वजन",
     "Amount you already have (kg)": "तुमच्याकडे आधीपासून असलेले प्रमाण (किलो ग्राम)",
-    "Calculate Quantity": "प्रमाणाची गणना करा",
+    "Calculate Quantity": "जोडणाऱ्या मटीरियल च्या वजनाची गणना करा",
     "Chemical 1 Present %": "मटीरियल 1 सध्याचे %",
     "Chemical 2 Present %": "मटीरियल 2 सध्याचे %",
-    "Mass<->Volume": "वस्तुमान<->आकारमान",
+    "Mass<->Volume": "किलोग्रॅम<->लिटर",
     "Density": "घनता",
     "Mass": "वस्तुमान",
     "Volume": "आकारमान",
     "Specific gravity (kg/L)": "विशिष्ट गुरुत्व (kg/L)",
-    "Known Value": "तुमच्याकडे आधीपासून असलेले प्रमाण",
+    "Known Value": "मटेरिअलचे माहिती",
     "Amount you already have (kg or L)": "तुमच्याकडे आधीपासून असलेले प्रमाण (किलो ग्राम किंवा लिटर)",
     "Mass (kg)": "वस्तुमान (किलो ग्राम)",
     "Volume (L)": "आकारमान (लिटर)",
@@ -302,12 +310,12 @@ const translations = {
     "How many ingredients in the recipe?": "कृतीमध्ये किती घटक आहेत?",
     "items": "घटक",
     "Generate Rows": "ओळी तयार करा",
-    "Standard (kg)": "प्रमाणित (किलो ग्राम)",
+    "Standard (kg)": "स्टॅंडर्ड (किलो ग्राम)",
     "Available (kg)": "उपलब्ध (किलो ग्राम)",
     "Scale Recipe": "कृती स्केल करा",
     "Scaled Recipe": "स्केल केलेली कृती",
-    "Original (kg)": "मूळ (किलो ग्राम)",
-    "Revised (kg)": "सुधारित (किलो ग्राम)",
+    "Original (kg)": "मूळ स्टॅंडर्ड (किलो ग्राम)",
+    "Revised (kg)": "नवीन प्रमाण (किलो ग्राम)",
     "Please select Chemical 1 or Chemical 2": "कृपया मटीरियल 1 किंवा मटीरियल 2 निवडा",
     "Chem 1": "मटीरियल 1",
     "Chem 2": "मटीरियल 2",
@@ -320,11 +328,19 @@ const translations = {
     "e.g. 25": "उदा. 25",
     "e.g. 1.25": "उदा. 1.25",
     "e.g. 50": "उदा. 50",
-    "Std": "प्रमाणित",
+    "Std": "स्टॅंडर्ड",
     "Avl": "उपलब्ध",
     "Available cannot exceed Standard": "उपलब्ध प्रमाण मानकापेक्षा जास्त असू शकत नाही",
     "For a": "एका",
-    "kg packing, add": "किलो ग्राम पॅकिंगसाठी, मिळवा"
+    "kg packing, add": "किलो ग्राम पॅकिंगसाठी, मिळवा",
+    "kq:Chemical 1": "मटीरियल 1 चा सॉलिड %",
+    "kq:Chemical 2": "मटीरियल 2 चा सॉलिड %",
+    "Total Time": "एकूण वेळ",
+    "Please enter valid percentages": "कृपया योग्य टक्केवारी प्रविष्ट करा",
+    "Gross weight must be ≥ Tray weight": "एकूण वजन पेट्री डिश वजनापेक्षा कमी असू शकत नाही",
+    "Expected % must be less than Present %": "आवश्यक % सध्याच्या % पेक्षा कमी असणे आवश्यक आहे",
+    "ml": "मि.ली.",
+    "(optional)": "(पर्यायी)"
   },
   "ta": {
     "Hebbar Chemicals": "ஹெப்பார் கெமிக்கல்ஸ்",
@@ -487,32 +503,54 @@ const translations = {
     "Avl": "கிடைக்கும்",
     "Available cannot exceed Standard": "கிடைக்கும் அளவு நிலையானதை மீற முடியாது",
     "For a": "ஒரு",
-    "kg packing, add": "கிலோ பேக்கிங்கிற்கு, சேர்க்கவும்"
+    "kg packing, add": "கிலோ பேக்கிங்கிற்கு, சேர்க்கவும்",
+    "kq:Chemical 1": "இரசாயனம் 1",
+    "kq:Chemical 2": "இரசாயனம் 2",
+    "Total Time": "மொத்த நேரம்",
+    "Please enter valid percentages": "சரியான சதவீதங்களை உள்ளிடவும்",
+    "Gross weight must be ≥ Tray weight": "மொத்த எடை தட்டு எடையை விட குறைவாக இருக்கக்கூடாது",
+    "Expected % must be less than Present %": "எதிர்பார்க்கப்படும் % தற்போதைய % ஐ விட குறைவாக இருக்க வேண்டும்",
+    "ml": "மி.லி.",
+    "(optional)": "(விருப்பத்தேர்வு)"
   }
 };
 
 let currentLang = 'en';
 let translationNodes = [];
+let translationsReady = false;
+
+function hasTranslation(lang, key) {
+  return !!translations[lang] && Object.prototype.hasOwnProperty.call(translations[lang], key);
+}
 
 function setupTranslationNodes() {
+  translationsReady = true;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
   let node;
   while ((node = walker.nextNode())) {
     const text = node.nodeValue;
     const trimmed = text.trim();
-    if (trimmed && translations['hi'][trimmed]) {
+    if (!trimmed) continue;
+    // An element can override the lookup key with data-i18n (used when the same
+    // English text needs different wording in different places).
+    const owner = node.parentElement && node.parentElement.closest('[data-i18n]');
+    const overrideKey = owner && owner.getAttribute('data-i18n');
+    const key = overrideKey && hasTranslation('hi', overrideKey) ? overrideKey : trimmed;
+    if (hasTranslation('hi', key)) {
+      const start = text.indexOf(trimmed);
       translationNodes.push({
         node: node,
-        key: trimmed,
-        prefix: text.substring(0, text.indexOf(trimmed)),
-        suffix: text.substring(text.indexOf(trimmed) + trimmed.length)
+        key: key,
+        original: trimmed,
+        prefix: text.substring(0, start),
+        suffix: text.substring(start + trimmed.length)
       });
     }
   }
 
   document.querySelectorAll('input[placeholder]').forEach(input => {
     const ph = input.getAttribute('placeholder');
-    if (translations['hi'][ph]) {
+    if (hasTranslation('hi', ph)) {
       input.setAttribute('data-i18n-ph', ph);
     }
   });
@@ -520,52 +558,39 @@ function setupTranslationNodes() {
 
 function setLanguage(lang) {
   currentLang = lang;
-  
-  if (translationNodes.length === 0) {
+
+  if (!translationsReady) {
     setupTranslationNodes();
   }
-  
-  // Translate text nodes safely
+
+  // Translate text nodes; fall back to the original English text when the
+  // selected language has no entry (so text never stays in the previous language).
   translationNodes.forEach(item => {
-    if (translations[lang] && translations[lang][item.key]) {
-      item.node.nodeValue = item.prefix + translations[lang][item.key] + item.suffix;
-    } else if (lang === 'en') {
-      item.node.nodeValue = item.prefix + item.key + item.suffix;
-    }
+    const value = hasTranslation(lang, item.key) ? translations[lang][item.key] : item.original;
+    item.node.nodeValue = item.prefix + value + item.suffix;
   });
 
   // Translate placeholders
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const key = el.getAttribute('data-i18n-ph');
-    if (translations[lang] && translations[lang][key]) {
-      el.placeholder = translations[lang][key];
-    } else if (lang === 'en') {
-      el.placeholder = key;
-    }
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
   });
 
   // Update button active state
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
-  
-  // Re-calculate the currently visible form to update dynamic text
-  const activeTab = document.querySelector('.formula-nav-btn.active');
-  if(activeTab) {
-      document.querySelectorAll('.btn-calculate').forEach(btn => {
-          if(!btn.disabled) btn.click();
-      });
-  }
-  
+
+  document.documentElement.lang = lang;
+
   // Persist language choice
   localStorage.setItem('hc_lang', lang);
+
+  // Let the app refresh dynamically generated text (results, units, rows)
+  document.dispatchEvent(new CustomEvent('hc:langchange', { detail: { lang } }));
 }
 
 function t(key) {
-  if (translations[currentLang] && translations[currentLang][key]) {
-    return translations[currentLang][key];
-  }
-  return key;
+  return hasTranslation(currentLang, key) ? translations[currentLang][key] : key;
 }
 
 // Load saved language on startup
