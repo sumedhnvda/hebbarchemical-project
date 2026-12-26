@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hebbar Chemicals">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 
@@ -1138,7 +1138,7 @@
         <div class="formula-visual">
           <div class="formula-fraction">
             <span class="fraction-top">
-              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Adding Standard Weight of Dilutant</span>
               <span class="fv-op">×</span>
               <span class="fv-label" data-fv="fv-bd-added">Standard Weight of Dilutant Added</span>
             </span>
@@ -1146,7 +1146,7 @@
             <span class="fraction-bottom">
               <span class="fv-label" data-fv="fv-bd-initial">Initial Solid %</span>
               <span class="fv-op">−</span>
-              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Adding Standard Weight of Dilutant</span>
             </span>
           </div>
         </div>
@@ -1154,13 +1154,13 @@
         <div class="formula-visual">
           <div class="formula-fraction">
             <span class="fraction-top">
-              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Adding Standard Weight of Dilutant</span>
               <span class="fv-op">−</span>
-              <span class="fv-label" data-fv="fv-bd-target">Final Solid Percentage</span>
+              <span class="fv-label" data-fv="fv-bd-target">Final Solid % Needed</span>
             </span>
             <span class="fraction-line"></span>
             <span class="fraction-bottom">
-              <span class="fv-label" data-fv="fv-bd-target">Final Solid Percentage</span>
+              <span class="fv-label" data-fv="fv-bd-target">Final Solid % Needed</span>
             </span>
           </div>
           <span class="formula-times">× 100</span>
@@ -1191,7 +1191,7 @@
         <div class="input-group" id="bd-group-mixed">
           <label class="input-label" for="bd-input-mixed">
             <span class="input-step">3</span>
-            <span class="label-text">Solid % After Mixing</span>
+            <span class="label-text">Solid % After Adding Standard Weight of Dilutant</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bd-input-mixed" class="calc-input" inputmode="decimal" placeholder="e.g. 30.25" step="any" min="0" max="100" autocomplete="off">
@@ -1201,7 +1201,7 @@
         <div class="input-group" id="bd-group-target">
           <label class="input-label" for="bd-input-target">
             <span class="input-step">4</span>
-            <span class="label-text">Final Solid Percentage</span>
+            <span class="label-text">Final Solid % Needed</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bd-input-target" class="calc-input" inputmode="decimal" placeholder="e.g. 28.2" step="any" min="0" max="100" autocomplete="off">
@@ -1263,7 +1263,7 @@
     <span class="toast-text" id="toast-text">Done!</span>
   </div>
 
-  <script src="translations.js?v=39"></script>
-  <script src="app.js?v=39"></script>
+  <script src="translations.js?v=40"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

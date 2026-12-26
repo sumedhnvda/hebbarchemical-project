@@ -963,12 +963,12 @@
     }
     if (mixed >= initial) {
       bd.groups[2].classList.add('error');
-      showToast(t('Solid % after mixing must be below the initial %'), true);
+      showToast(t('Solid % after adding the dilutant must be below the initial %'), true);
       return;
     }
     if (target > mixed) {
       bd.groups[3].classList.add('error');
-      showToast(t('Final solid percentage cannot exceed the solid % after mixing'), true);
+      showToast(t('Final solid % needed cannot exceed the solid % after adding the dilutant'), true);
       return;
     }
 
@@ -1032,7 +1032,7 @@
         }, { once: true });
       }
 
-      navigator.serviceWorker.register('./sw.js?v=39')
+      navigator.serviceWorker.register('./sw.js?v=40')
         .then(reg => { console.log('SW registered!', reg); reg.update(); })
         .catch(err => console.log('SW registration failed: ', err));
     });
