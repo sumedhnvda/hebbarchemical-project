@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hebbar-chem-v32';
+const CACHE_NAME = 'hebbar-chem-v39';
 const APP_SHELL_PATHS = new Set([
   './',
   './index.html',
@@ -9,9 +9,9 @@ const APP_SHELL_PATHS = new Set([
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=32',
-  './app.js?v=32',
-  './translations.js?v=32',
+  './styles.css?v=39',
+  './app.js?v=39',
+  './translations.js?v=39',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

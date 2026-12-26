@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hebbar Chemicals">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 
@@ -125,6 +125,13 @@
           <div class="dev-formula-toggle" onclick="event.stopPropagation(); document.querySelector('#calc-recipe-scale .formula-card').classList.toggle('hidden');" aria-label="Toggle Formula">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           </div>
+        </button>
+        <button class="formula-tab" data-formula="batch-dilution" aria-controls="bd-formula" aria-expanded="false">
+          <span class="tab-num">10</span>
+          <span class="tab-label">Batch Dilution</span>
+          <span class="dev-formula-toggle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
         </button>
         
       </div>
@@ -540,7 +547,7 @@
         <div class="input-group" id="bl-group-c1">
           <label class="input-label" for="bl-input-c1">
             <span class="input-step">1</span>
-            <span class="label-text">Chemical 1 %</span>
+            <span class="label-text">Chemical 1 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" max="100" autocomplete="off">
@@ -552,7 +559,7 @@
         <div class="input-group" id="bl-group-c2">
           <label class="input-label" for="bl-input-c2">
             <span class="input-step">2</span>
-            <span class="label-text">Chemical 2 %</span>
+            <span class="label-text">Chemical 2 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" max="100" autocomplete="off">
@@ -564,7 +571,7 @@
         <div class="input-group" id="bl-group-mix">
           <label class="input-label" for="bl-input-mix">
             <span class="input-step">3</span>
-            <span class="label-text">Desired Mixture %</span>
+            <span class="label-text">Desired Mixture Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="bl-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" max="100" autocomplete="off">
@@ -648,7 +655,7 @@
         <div class="input-group" id="pk-group-c1">
           <label class="input-label" for="pk-input-c1">
             <span class="input-step">1</span>
-            <span class="label-text">Chemical 1 %</span>
+            <span class="label-text">Chemical 1 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" max="100" autocomplete="off">
@@ -659,7 +666,7 @@
         <div class="input-group" id="pk-group-c2">
           <label class="input-label" for="pk-input-c2">
             <span class="input-step">2</span>
-            <span class="label-text">Chemical 2 %</span>
+            <span class="label-text">Chemical 2 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" max="100" autocomplete="off">
@@ -670,7 +677,7 @@
         <div class="input-group" id="pk-group-mix">
           <label class="input-label" for="pk-input-mix">
             <span class="input-step">3</span>
-            <span class="label-text">Desired Mixture %</span>
+            <span class="label-text">Desired Mixture Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="pk-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" max="100" autocomplete="off">
@@ -868,7 +875,7 @@
         <div class="input-group" id="kq-group-c1">
           <label class="input-label" for="kq-input-c1">
             <span class="input-step">1</span>
-            <span class="label-text" data-i18n="kq:Chemical 1">Chemical 1</span>
+            <span class="label-text">Chemical 1 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c1" class="calc-input" inputmode="decimal" placeholder="e.g. 60" step="0.01" min="0" autocomplete="off">
@@ -879,7 +886,7 @@
         <div class="input-group" id="kq-group-c2">
           <label class="input-label" for="kq-input-c2">
             <span class="input-step">2</span>
-            <span class="label-text" data-i18n="kq:Chemical 2">Chemical 2</span>
+            <span class="label-text">Chemical 2 Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-c2" class="calc-input" inputmode="decimal" placeholder="e.g. 20" step="0.01" min="0" autocomplete="off">
@@ -890,7 +897,7 @@
         <div class="input-group" id="kq-group-mix">
           <label class="input-label" for="kq-input-mix">
             <span class="input-step">3</span>
-            <span class="label-text">Desired Mixture</span>
+            <span class="label-text">Desired Mixture Solid Percentage</span>
           </label>
           <div class="input-wrapper">
             <input type="number" id="kq-input-mix" class="calc-input" inputmode="decimal" placeholder="e.g. 40" step="0.01" min="0" autocomplete="off">
@@ -1123,6 +1130,132 @@
 
     </main>
 
+    <!-- FORMULA 10: BATCH DILUTION -->
+    <main class="calculator-container hidden" id="calc-batch-dilution">
+      <div class="formula-card hidden" id="bd-formula">
+        <p class="info-banner-text">Use water or another dilutant with no solids.</p>
+        <div class="formula-name">Initial Batch Weight</div>
+        <div class="formula-visual">
+          <div class="formula-fraction">
+            <span class="fraction-top">
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+              <span class="fv-op">×</span>
+              <span class="fv-label" data-fv="fv-bd-added">Standard Weight of Dilutant Added</span>
+            </span>
+            <span class="fraction-line"></span>
+            <span class="fraction-bottom">
+              <span class="fv-label" data-fv="fv-bd-initial">Initial Solid %</span>
+              <span class="fv-op">−</span>
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+            </span>
+          </div>
+        </div>
+        <div class="formula-name">Additional Dilutant %</div>
+        <div class="formula-visual">
+          <div class="formula-fraction">
+            <span class="fraction-top">
+              <span class="fv-label" data-fv="fv-bd-mixed">Solid % After Mixing</span>
+              <span class="fv-op">−</span>
+              <span class="fv-label" data-fv="fv-bd-target">Final Solid Percentage</span>
+            </span>
+            <span class="fraction-line"></span>
+            <span class="fraction-bottom">
+              <span class="fv-label" data-fv="fv-bd-target">Final Solid Percentage</span>
+            </span>
+          </div>
+          <span class="formula-times">× 100</span>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <div class="input-group" id="bd-group-initial">
+          <label class="input-label" for="bd-input-initial">
+            <span class="input-step">1</span>
+            <span class="label-text">Initial Solid %</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="bd-input-initial" class="calc-input" inputmode="decimal" placeholder="e.g. 31.5" step="any" min="0" max="100" autocomplete="off">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+        <div class="input-group" id="bd-group-added">
+          <label class="input-label" for="bd-input-added">
+            <span class="input-step">2</span>
+            <span class="label-text">Standard Weight of Dilutant Added</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="bd-input-added" class="calc-input" inputmode="decimal" placeholder="e.g. 50" step="any" min="0" autocomplete="off">
+            <span class="input-unit">kg</span>
+          </div>
+        </div>
+        <div class="input-group" id="bd-group-mixed">
+          <label class="input-label" for="bd-input-mixed">
+            <span class="input-step">3</span>
+            <span class="label-text">Solid % After Mixing</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="bd-input-mixed" class="calc-input" inputmode="decimal" placeholder="e.g. 30.25" step="any" min="0" max="100" autocomplete="off">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+        <div class="input-group" id="bd-group-target">
+          <label class="input-label" for="bd-input-target">
+            <span class="input-step">4</span>
+            <span class="label-text">Final Solid Percentage</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="bd-input-target" class="calc-input" inputmode="decimal" placeholder="e.g. 28.2" step="any" min="0" max="100" autocomplete="off">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calculate" id="bd-btn-calc" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/><path d="M9 15h6m-3-3v6"/>
+        </svg>
+        <span>Calculate Batch Dilution</span>
+      </button>
+
+      <div class="result-card hidden" id="bd-result" role="status">
+        <div class="result-header">
+          <span class="result-title">Result</span>
+          <span class="result-timestamp" id="bd-result-ts"></span>
+        </div>
+        <div class="result-hero">
+          <div class="result-hero-text">Further Dilutant to Be Added</div>
+          <div class="result-hero-value"><span id="bd-extra"></span> <span class="result-hero-unit">kg</span></div>
+        </div>
+        <div class="result-breakdown">
+          <div class="breakdown-row highlight">
+            <span class="breakdown-label">Initial Batch Weight</span>
+            <span class="breakdown-value"><span id="bd-initial"></span> kg</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Standard Weight of Dilutant Added</span>
+            <span class="breakdown-value"><span id="bd-added"></span> kg</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Intermediate Batch Weight</span>
+            <span class="breakdown-value"><span id="bd-mixed"></span> kg</span>
+          </div>
+          <div class="breakdown-divider"></div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Final Batch Weight</span>
+            <span class="breakdown-value"><span id="bd-final"></span> kg</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-action btn-reset" id="bd-btn-reset">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            New Test
+          </button>
+        </div>
+      </div>
+    </main>
+
   </div>
 
   <!-- Toast -->
@@ -1130,7 +1263,7 @@
     <span class="toast-text" id="toast-text">Done!</span>
   </div>
 
-  <script src="translations.js?v=32"></script>
-  <script src="app.js?v=32"></script>
+  <script src="translations.js?v=39"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>

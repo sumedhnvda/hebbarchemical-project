@@ -101,6 +101,7 @@ input[type="number"] { -moz-appearance: textfield; }
 .header-subtitle { font-size: 0.62rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; }
 
 @media (max-width: 360px) {
+  .lang-btn { padding-inline: 9px; }
   .header-logo { width: 30px; height: 30px; }
   .header-title { font-size: 0.85rem; }
   .header-subtitle { font-size: 0.55rem; }
@@ -376,6 +377,21 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 .btn-action:active { transform: scale(0.96); }
 
+/* ===== BATCH DILUTION ===== */
+[data-formula="batch-dilution"] { max-width: calc(100vw - 112px); }
+[data-formula="batch-dilution"] .dev-formula-toggle { flex-shrink: 0; }
+#bd-formula .formula-name { margin-top: 12px; text-align: center; }
+#bd-formula .info-banner-text { font-size: 0.8rem; }
+#calc-blending .input-label,
+#calc-packing .input-label,
+#calc-known-qty .input-label,
+#calc-batch-dilution .input-label { flex-wrap: nowrap; }
+#bd-result .result-hero-value { font-size: clamp(2rem, 11vw, 3.4rem); overflow-wrap: anywhere; }
+#bd-result .result-hero-unit { font-size: 1.2rem; }
+#bd-result .breakdown-row { gap: 10px; }
+#bd-result .breakdown-value { flex-shrink: 0; max-width: 52%; text-align: right; overflow-wrap: anywhere; }
+#bd-result .highlight .breakdown-value { font-size: 1.05rem; }
+
 /* ===== TIME INPUT (Flow Rate) ===== */
 .time-input-row {
   display: flex; align-items: center; gap: 6px;
@@ -437,7 +453,7 @@ input[type="number"] { -moz-appearance: textfield; }
   display: flex; align-items: center; gap: 6px;
   animation: toastIn 0.3s ease;
   box-shadow: 0 8px 32px rgba(22, 163, 74, 0.25);
-  white-space: nowrap;
+  width: max-content; max-width: calc(100% - 32px); text-align: center;
 }
 .toast.warn { background: var(--red); box-shadow: 0 8px 32px rgba(220,38,38,0.25); }
 @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(12px); } }

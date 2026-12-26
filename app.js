@@ -103,6 +103,7 @@
     'known-qty':     $('calc-known-qty'),
     'mass-vol':      $('calc-mass-vol'),
     'recipe-scale':  $('calc-recipe-scale'),
+    'batch-dilution': $('calc-batch-dilution'),
   };
 
   const navScroll = $('formula-nav');
@@ -118,6 +119,12 @@
       const target = tab.dataset.formula;
       if (!target || !calcPanels[target]) return;
 
+      if (tab.classList.contains('active') && tab.hasAttribute('aria-controls')) {
+        const hidden = $(tab.getAttribute('aria-controls')).classList.toggle('hidden');
+        tab.setAttribute('aria-expanded', String(!hidden));
+        return;
+      }
+
       // Update tabs
       $qa('.formula-tab').forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
@@ -128,6 +135,11 @@
       });
     });
   });
+
+  const requestedFormula = new URLSearchParams(location.search).get('formula');
+  if (requestedFormula) {
+    Array.from(tabs).find(tab => tab.dataset.formula === requestedFormula)?.click();
+  }
 
   // =====================
   // GENERIC HELPERS
@@ -922,6 +934,71 @@
   });
 
   // =====================
+  // FORMULA 10: BATCH DILUTION
+  // =====================
+  const bd = setupInputs(
+    ['bd-input-initial', 'bd-input-added', 'bd-input-mixed', 'bd-input-target'],
+    ['bd-group-initial', 'bd-group-added', 'bd-group-mixed', 'bd-group-target'],
+    ['fv-bd-initial', 'fv-bd-added', 'fv-bd-mixed', 'fv-bd-target'],
+    'bd-btn-calc'
+  );
+  const bdResult = $('bd-result');
+
+  $('calc-batch-dilution').addEventListener('input', () => {
+    bdResult.classList.add('hidden');
+    bd.groups.forEach(group => group.classList.remove('error'));
+  });
+
+  bd.btnCalc.addEventListener('click', () => {
+    const [initial, added, mixed, target] = bd.inputs.map(input => input.valueAsNumber);
+    let invalid = false;
+    bd.inputs.forEach((input, i) => {
+      const error = !(input.valueAsNumber > 0) || input.validity.rangeOverflow;
+      bd.groups[i].classList.toggle('error', error);
+      if (error) invalid = true;
+    });
+    if (invalid) {
+      showToast(t('Please enter valid values'), true);
+      return;
+    }
+    if (mixed >= initial) {
+      bd.groups[2].classList.add('error');
+      showToast(t('Solid % after mixing must be below the initial %'), true);
+      return;
+    }
+    if (target > mixed) {
+      bd.groups[3].classList.add('error');
+      showToast(t('Final solid percentage cannot exceed the solid % after mixing'), true);
+      return;
+    }
+
+    // The dilutant adds no solids. The second addition is relative to the mixed batch.
+    const initialKg = mixed * added / (initial - mixed);
+    const mixedKg = initialKg + added;
+    const extraRatio = (mixed - target) / target;
+    const extraKg = mixedKg * extraRatio;
+    const finalKg = mixedKg + extraKg;
+    if (!Number.isFinite(finalKg)) {
+      showToast(t('Please enter valid values'), true);
+      return;
+    }
+
+    $('bd-result-ts').textContent = formatTime(new Date());
+    $('bd-initial').textContent = initialKg.toFixed(2);
+    $('bd-added').textContent = added.toFixed(2);
+    $('bd-mixed').textContent = mixedKg.toFixed(2);
+    $('bd-final').textContent = finalKg.toFixed(2);
+    $('bd-extra').textContent = extraKg.toFixed(2);
+    bdResult.classList.remove('hidden');
+    bdResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (navigator.vibrate) navigator.vibrate(60);
+  });
+
+  $('bd-btn-reset').addEventListener('click', () => {
+    resetForm(bd.inputs, bd.groups, bd.fvLabels, bd.btnCalc, 'bd-result');
+  });
+
+  // =====================
   // LANGUAGE CHANGE: refresh dynamic text
   // =====================
   document.addEventListener('hc:langchange', () => {
@@ -955,7 +1032,7 @@
         }, { once: true });
       }
 
-      navigator.serviceWorker.register('./sw.js?v=32')
+      navigator.serviceWorker.register('./sw.js?v=39')
         .then(reg => { console.log('SW registered!', reg); reg.update(); })
         .catch(err => console.log('SW registration failed: ', err));
     });
